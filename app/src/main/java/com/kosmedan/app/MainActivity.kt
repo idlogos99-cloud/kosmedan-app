@@ -124,9 +124,11 @@ class MainActivity : AppCompatActivity() {
                     return true
                 }
 
-                // FIX LOGIN GOOGLE v1.0.3: Link ini WAJIB tetep di dalam APK, jangan mental ke Chrome
+                // FIX DOMAIN .COM v1.0.4: Link ini WAJIB tetep di dalam APK, jangan mental ke Chrome
                 // Kalau mental ke Chrome, link OAuth-nya kepotong -> Google 400 error
-                if (url.contains("kosmedan.my.id") ||
+                // Cek .com dulu, .my.id tetap ditahan biar redirect lama gak mental
+                if (url.contains("kosmedan.com") ||
+                    url.contains("kosmedan.my.id") ||
                     url.contains("accounts.google.com") ||
                     url.contains("accounts.google.co.id") ||
                     url.contains("firebaseapp.com") ||
@@ -200,7 +202,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        webView.loadUrl("https://kosmedan.my.id")
+        // FIX DOMAIN .COM: APK sekarang buka .com, bukan .my.id lagi
+        webView.loadUrl("https://www.kosmedan.com")
     }
 
     private fun closePopup() {
